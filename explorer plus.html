@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explorer Plus - Pro Ultra</title>
+<style>
+    /* RESET */
+    * { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+    html, body { width:100%; height:100%; overflow-x:hidden; }
+
+    /* VIDEO DE FOND */
+    #bgVideo {
+        position: fixed;
+        top:0; left:0;
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        z-index:-1;
+        filter: brightness(0.6);
+    }
+
+    /* HEADER */
+    header {
+        position: fixed;
+        top:0; left:0;
+        width:100%;
+        padding:10px 20px;
+        display:flex;
+        justify-content:flex-end;
+        z-index:10;
+    }
+    #soundBtn {
+        padding:10px 20px;
+        background: rgba(255,255,255,0.7);
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+        font-weight:bold;
+        transition:0.3s;
+    }
+    #soundBtn:hover { background: rgba(255,255,255,1); }
+
+    /* GRILLE D'IMAGES */
+    .grid {
+        display:grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap:20px;
+        padding:100px 50px 50px 50px;
+    }
+    .card {
+        position:relative;
+        overflow:hidden;
+        border-radius:15px;
+        cursor:pointer;
+        transition: transform 0.3s;
+        box-shadow:0 4px 15px rgba(0,0,0,0.5);
+    }
+    .card img {
+        width:100%;
+        display:block;
+        border-radius:15px;
+        transition: transform 0.3s, filter 0.3s;
+    }
+    .card:hover img { 
+        transform: scale(1.1) rotate(1deg); 
+        filter: brightness(1.1);
+    }
+
+    /* DESCRIPTION */
+    .description {
+        position:absolute;
+        bottom:10px;
+        left:10px;
+        color:white;
+        text-shadow:1px 1px 5px black;
+        font-weight:bold;
+        font-size:14px;
+    }
+
+    /* BOUTON AJOUTER AU PANIER */
+    .addBtn {
+        position:absolute;
+        top:50%;
+        left:50%;
+        transform:translate(-50%, -50%);
+        opacity:0;
+        padding:10px 15px;
+        background:#FF5722;
+        color:white;
+        border:none;
+        border-radius:8px;
+        cursor:pointer;
+        font-weight:bold;
+        transition:opacity 0.3s, transform 0.3s;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    .card:hover .addBtn { 
+        opacity:1;
+        transform:translate(-50%, -50%) scale(1.1);
+    }
+
+    /* POPUP AJOUT PANIER */
+    #popupCart {
+        position:fixed;
+        top:20px;
+        right:20px;
+        background: #4CAF50;
+        color:white;
+        padding:15px 25px;
+        border-radius:10px;
+        box-shadow:0 4px 15px rgba(0,0,0,0.5);
+        font-weight:bold;
+        transform: scale(0);
+        animation:popupAnim 0.5s forwards;
+        display:none;
+        z-index:100;
+    }
+    @keyframes popupAnim {
+        0% { transform: scale(0); opacity:0; }
+        70% { transform: scale(1.2); opacity:1; }
+        100% { transform: scale(1); opacity:1; }
+    }
+
+    /* FORMULAIRE DYNAMIQUE */
+    #contactForm {
+        background: rgba(0,0,0,0.7);
+        padding:30px;
+        margin:50px auto;
+        width:90%;
+        max-width:600px;
+        border-radius:15px;
+        color:white;
+        animation:fadeIn 2s ease;
+    }
+    #contactForm input, #contactForm textarea {
+        width:100%;
+        padding:10px;
+        margin:10px 0;
+        border-radius:8px;
+        border:none;
+    }
+    #contactForm button {
+        padding:10px 20px;
+        margin-top:10px;
+        border:none;
+        border-radius:8px;
+        background:#4CAF50;
+        color:white;
+        cursor:pointer;
+        font-weight:bold;
+        transition:0.3s;
+        box-shadow:0 4px 10px rgba(0,0,0,0.3);
+    }
+    #contactForm button:hover { 
+        background:#45a049; 
+        transform: scale(1.05);
+        box-shadow:0 6px 15px rgba(0,0,0,0.5);
+    }
+
+    @keyframes fadeIn {
+        0% { opacity:0; transform:translateY(20px);}
+        100% { opacity:1; transform:translateY(0);}
+    }
+
+    /* COMPTEUR PANIER */
+    #cartCount {
+        font-size:16px;
+        font-weight:bold;
+        margin-top:10px;
+        text-align:center;
+        animation:countAnim 1s ease;
+    }
+    @keyframes countAnim {
+        0% { transform: scale(0.5); opacity:0; }
+        100% { transform: scale(1); opacity:1; }
+    }
+
+    /* FOOTER */
+    footer {
+        position:fixed;
+        bottom:0;
+        width:100%;
+        display:flex;
+        justify-content:center;
+        padding:20px;
+        background:rgba(0,0,0,0.5);
+        z-index:10;
+    }
+    #exploreBtn {
+        padding:15px 30px;
+        border:none;
+        border-radius:10px;
+        font-weight:bold;
+        cursor:pointer;
+        background:linear-gradient(90deg, #FF5722, #FFC107);
+        color:white;
+        animation:glow 2s infinite alternate;
+    }
+    @keyframes glow {
+        0% { box-shadow: 0 0 5px #FFC107; }
+        100% { box-shadow: 0 0 20px #FF5722; }
+    }
+</style>
+</head>
+<body>
+
+<video id="bgVideo" autoplay muted loop>
+    <source src="carte.mp4" type="video/mp4">
+</video>
+
+<header>
+    <button id="soundBtn">Activer le son</button>
+</header>
+
+<div class="grid" id="imageGrid">
+    <!-- 10 images dynamiques -->
+</div>
+
+<div id="popupCart">Ajouté au panier !</div>
+
+<div id="contactForm">
+    <h2>Envoyez-nous un message</h2>
+    <input type="text" id="userName" placeholder="Votre nom">
+    <input type="email" id="userEmail" placeholder="Votre email">
+    <textarea id="userMessage" rows="4" placeholder="Votre message ici"></textarea>
+    <button id="sendEmail">Envoyer par Email</button>
+    <button id="sendFacebook">Envoyer via Facebook</button>
+    <button id="sendWhatsApp">Envoyer via WhatsApp</button>
+    <p id="cartCount">Articles dans le panier: 0</p>
+</div>
+
+<footer>
+    <button id="exploreBtn">
+        <a href="autre.html">Explorer Plus</a>
+    </button>
+</footer>
+
+<script>
+    // SON VIDEO
+    const bgVideo = document.getElementById('bgVideo');
+    const soundBtn = document.getElementById('soundBtn');
+    soundBtn.addEventListener('click', () => {
+        if(bgVideo.muted){ bgVideo.muted=false; soundBtn.textContent="Couper le son"; }
+        else { bgVideo.muted=true; soundBtn.textContent="Activer le son"; }
+    });
+
+    // GENERATION DES IMAGES
+    const imageGrid = document.getElementById('imageGrid');
+    const totalImages = 10;
+    const cart = [];
+
+    for(let i=1; i<=totalImages; i++){
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <img src="${i}.png" alt="Mets ${i}">
+            <div class="description">Description du mets ${i}</div>
+            <button class="addBtn">Ajouter au panier</button>
+        `;
+        imageGrid.appendChild(card);
+    }
+
+    // GESTION DU PANIER
+    const popupCart = document.getElementById('popupCart');
+    const cartCount = document.getElementById('cartCount');
+    imageGrid.addEventListener('click', e=>{
+        if(e.target.classList.contains('addBtn')){
+            const index = Array.from(imageGrid.children).indexOf(e.target.closest('.card'));
+            cart.push(`Mets ${index+1}`);
+            // Animation popup
+            popupCart.style.display='block';
+            popupCart.style.animation='popupAnim 0.5s forwards';
+            setTimeout(()=>{ popupCart.style.display='none'; },1500);
+            cartCount.textContent = `Articles dans le panier: ${cart.length}`;
+        }
+    });
+
+    // FORMULAIRE DYNAMIQUE
+    document.getElementById('sendEmail').addEventListener('click', ()=>{
+        const name = document.getElementById('userName').value;
+        const email = document.getElementById('userEmail').value;
+        const msg = document.getElementById('userMessage').value;
+        if(name && email && msg){
+            window.location.href = `mailto:degnonsecurite@gmail.com?subject=Message de ${name}&body=${msg}`;
+        } else { alert("Veuillez remplir tous les champs"); }
+    });
+
+    document.getElementById('sendFacebook').addEventListener('click', ()=>{
+        const msg = encodeURIComponent(document.getElementById('userMessage').value);
+        window.open(`https://www.facebook.com/messages/t/yourPageID?message=${msg}`, '_blank');
+    });
+
+    document.getElementById('sendWhatsApp').addEventListener('click', ()=>{
+        const msg = encodeURIComponent(document.getElementById('userMessage').value);
+        window.open(`https://wa.me/2290195612412?text=${msg}`, '_blank');
+    });
+</script>
+
+</body>
+</html>

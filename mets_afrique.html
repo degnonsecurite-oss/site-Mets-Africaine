@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mets Africains Dynamiques</title>
+<style>
+    /* RESET */
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+    body, html { width:100%; height:100%; overflow-x:hidden; }
+
+    /* VIDEO DE FOND */
+    #bgVideo {
+        position: fixed;
+        top:0; left:0;
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        z-index:-1;
+    }
+
+    /* HEADER */
+    header {
+        position: fixed;
+        top:0; left:0;
+        width:100%;
+        padding:10px 20px;
+        display:flex;
+        justify-content:flex-end;
+        z-index:10;
+    }
+    #soundBtn {
+        padding:10px 20px;
+        background: rgba(255,255,255,0.7);
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+        font-weight:bold;
+        transition:0.3s;
+    }
+    #soundBtn:hover { background: rgba(255,255,255,1); }
+
+    /* GRILLE D'IMAGES */
+    .grid {
+        display:grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap:20px;
+        padding:100px 50px 50px 50px;
+    }
+    .card {
+        position:relative;
+        overflow:hidden;
+        border-radius:15px;
+        cursor:pointer;
+        transition: transform 0.3s;
+    }
+    .card img {
+        width:100%;
+        display:block;
+        border-radius:15px;
+        transition: transform 0.3s;
+    }
+    .card:hover img {
+        transform: scale(1.1);
+    }
+
+    /* DESCRIPTION */
+    .description {
+        position:absolute;
+        bottom:10px;
+        left:10px;
+        color:white;
+        text-shadow: 1px 1px 5px black;
+        font-weight:bold;
+    }
+
+    /* BOUTONS SUR SURVOL */
+    .actions {
+        position:absolute;
+        top:50%;
+        left:50%;
+        transform:translate(-50%, -50%);
+        display:flex;
+        gap:10px;
+        opacity:0;
+        transition:opacity 0.3s;
+    }
+    .card:hover .actions { opacity:1; }
+    .actions button {
+        padding:10px 15px;
+        border:none;
+        border-radius:8px;
+        cursor:pointer;
+        font-weight:bold;
+        transition:0.2s;
+    }
+    .like { background: #4CAF50; color:white; }
+    .dislike { background: #f44336; color:white; }
+    .download { background: #2196F3; color:white; }
+
+    /* TOURNAGE TOURNBILLO */
+    #tornadoScreen {
+        position:fixed;
+        top:0; left:0;
+        width:100%; height:100%;
+        background:black;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        z-index:50;
+        flex-direction:column;
+        display:none;
+    }
+    #tornado {
+        width:150px;
+        height:150px;
+        border:4px solid white;
+        border-radius:50%;
+        animation:tornadoAnim 2s linear;
+    }
+    @keyframes tornadoAnim {
+        0% { transform:rotate(0deg) scale(1); opacity:1; }
+        50% { transform:rotate(720deg) scale(1.5); opacity:0.7; }
+        100% { transform:rotate(1440deg) scale(0.5); opacity:0; }
+    }
+
+    #successMsg {
+        color:white;
+        font-size:24px;
+        margin-top:20px;
+        display:none;
+    }
+
+    /* FOOTER */
+    footer {
+        position:fixed;
+        bottom:0;
+        width:100%;
+        display:flex;
+        justify-content:center;
+        padding:20px;
+        background:rgba(0,0,0,0.5);
+        z-index:10;
+    }
+    #exploreBtn {
+        padding:15px 30px;
+        border:none;
+        border-radius:10px;
+        font-weight:bold;
+        cursor:pointer;
+        background:linear-gradient(90deg, #FF5722, #FFC107);
+        color:white;
+        animation:glow 2s infinite alternate;
+    }
+    @keyframes glow {
+        0% { box-shadow: 0 0 5px #FFC107; }
+        100% { box-shadow: 0 0 20px #FF5722; }
+    }
+</style>
+</head>
+<body>
+
+<video id="bgVideo" autoplay muted loop>
+    <source src="video.mp4" type="video/mp4">
+</video>
+
+<header>
+    <button id="soundBtn">Activer le son</button>
+</header>
+
+<div class="grid" id="imageGrid">
+    <!-- Images seront générées par JS -->
+</div>
+
+<div id="tornadoScreen">
+    <div id="tornado"></div>
+    <div id="successMsg">Téléchargement réussi !</div>
+</div>
+
+<footer>
+    <button id="exploreBtn"><a href="explorer plus.html">Explorer plus</a></button>
+</footer>
+
+<script>
+    const bgVideo = document.getElementById('bgVideo');
+    const soundBtn = document.getElementById('soundBtn');
+    soundBtn.addEventListener('click', () => {
+        if(bgVideo.muted){ bgVideo.muted = false; soundBtn.textContent="Couper le son"; }
+        else { bgVideo.muted = true; soundBtn.textContent="Activer le son"; }
+    });
+
+    const imageGrid = document.getElementById('imageGrid');
+    const totalImages = 62;
+
+    // Génération des images dynamiques
+    for(let i=1; i<=totalImages; i++){
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <img src="${i}.png" alt="Mets ${i}">
+            <div class="description">Description du mets ${i}</div>
+            <div class="actions">
+                <button class="like">👍</button>
+                <button class="dislike">👎 </button>
+                <button class="download">Télécharger</button>
+            </div>
+        `;
+        imageGrid.appendChild(card);
+    }
+
+    // Gestion des clics
+    const likesCount = Array(totalImages).fill(0);
+    const dislikesCount = Array(totalImages).fill(0);
+    const tornadoScreen = document.getElementById('tornadoScreen');
+    const successMsg = document.getElementById('successMsg');
+
+    imageGrid.addEventListener('click', e => {
+        const card = e.target.closest('.card');
+        if(!card) return;
+        const index = Array.from(imageGrid.children).indexOf(card);
+
+        if(e.target.classList.contains('like')){
+            likesCount[index]++;
+            alert(`Vous avez aimé cette image.J'aime: ${likesCount[index]}`);
+        }
+        if(e.target.classList.contains('dislike')){
+            dislikesCount[index]++;
+            alert(`Vous n'aimez pas cette image.J'aime pas: ${dislikesCount[index]}`);
+        }
+        if(e.target.classList.contains('download')){
+            // Simuler un téléchargement réel
+            tornadoScreen.style.display = 'flex';
+            setTimeout(() => {
+                successMsg.style.display='block';
+                const link = document.createElement('a');
+                link.href = `${index+1}.png`; // Fichier réel
+                link.download = `Mets${index+1}.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(()=>{
+                    tornadoScreen.style.display='none';
+                    successMsg.style.display='none';
+                },1500);
+            },2000);
+        }
+    });
+</script>
+
+</body>
+</html>

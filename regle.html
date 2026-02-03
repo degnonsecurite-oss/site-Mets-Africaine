@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Politique de Confidentialité | Mets Africains</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{
+  background:linear-gradient(135deg,#1b0f08,#000);
+  color:#f5f5f5;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.container{
+  background:#111;
+  width:90%;
+  max-width:900px;
+  border-radius:14px;
+  box-shadow:0 30px 60px rgba(0,0,0,.8);
+  padding:40px;
+}
+h1{text-align:center;color:#ffb74d;margin-bottom:20px}
+h2{color:#ffa726;margin-top:30px;margin-bottom:10px}
+p{line-height:1.7;color:#ddd;font-size:15px}
+
+/* CAPTCHA */
+.captcha-box{
+  margin-top:20px;padding:20px;background:#0d0d0d;
+  border:1px solid #333;border-radius:10px;
+  display:flex;align-items:center;gap:15px
+}
+.captcha-checkbox{
+  width:24px;height:24px;border:2px solid #bbb;
+  border-radius:4px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  background:#fff
+}
+.captcha-checkbox.checked{
+  background:#4caf50;border-color:#4caf50
+}
+.captcha-checkbox.checked::after{
+  content:"✔";color:#fff;font-size:16px
+}
+.submit{margin-top:20px;text-align:right}
+button{
+  background:#ff9800;border:none;color:#000;
+  padding:10px 16px;border-radius:8px;
+  cursor:pointer;margin-left:6px
+}
+button:disabled{background:#555;cursor:not-allowed}
+
+/* CONTENU */
+#privacyContent{display:none;margin-top:20px}
+
+/* CONTROLES VOIX */
+.controls{
+  display:flex;flex-wrap:wrap;gap:10px;
+  margin:20px 0
+}
+select{padding:6px;border-radius:6px}
+.footer{text-align:center;margin-top:30px;font-size:12px;color:#888}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- CAPTCHA -->
+<div id="captchaSection">
+  <h1>Vérification de sécurité</h1>
+  <div class="captcha-box">
+    <div class="captcha-checkbox" id="captcha"></div>
+    <div>Je ne suis pas un robot</div>
+  </div>
+  <div class="submit">
+    <button id="submitBtn" disabled>➜ Continuer</button>
+  </div>
+</div>
+
+<!-- CONTENU CONFIDENTIALITÉ -->
+<div id="privacyContent">
+
+  <h1 id="title">Politique de Confidentialité</h1>
+
+  <!-- CONTROLES VOIX -->
+  <div class="controls">
+    <select id="voiceSelect"></select>
+    <button onclick="playAll()">▶️ Lire tout</button>
+    <button onclick="pauseVoice()">⏸️ Pause</button>
+    <button onclick="resumeVoice()">▶️ Reprendre</button>
+    <button onclick="stopVoice()">⏹️ Stop</button>
+    <button onclick="toggleLang()">🌍 FR / EN</button>
+  </div>
+
+  <p data-fr="Cette page explique comment notre site de mets africains collecte et protège vos données."
+     data-en="This page explains how our African food website collects and protects your data."></p>
+
+  <h2 data-fr="1. Données collectées" data-en="1. Collected data"></h2>
+  <p data-fr="Nous collectons des informations comme le nom et l’adresse e-mail."
+     data-en="We collect information such as name and email address."></p>
+
+  <h2 data-fr="2. Utilisation des données" data-en="2. Data usage"></h2>
+  <p data-fr="Ces données servent uniquement à améliorer l’expérience utilisateur."
+     data-en="These data are used only to improve the user experience."></p>
+
+  <h2 data-fr="3. Sécurité" data-en="3. Security"></h2>
+  <p data-fr="Nous protégeons vos données contre tout accès non autorisé."
+     data-en="We protect your data against unauthorized access."></p>
+
+  <div class="footer">© 2026 – Mets Africains</div>
+
+</div>
+</div>
+
+<script>
+/* CAPTCHA */
+const captcha=document.getElementById("captcha");
+const btn=document.getElementById("submitBtn");
+const captchaSection=document.getElementById("captchaSection");
+const privacy=document.getElementById("privacyContent");
+let verified=false;
+
+captcha.onclick=()=>{
+  verified=!verified;
+  captcha.classList.toggle("checked");
+  btn.disabled=!verified;
+};
+btn.onclick=()=>{
+  captchaSection.style.display="none";
+  privacy.style.display="block";
+  loadText();
+  setTimeout(playAll,500);
+};
+
+/* MULTILINGUE */
+let lang="fr";
+function loadText(){
+  document.querySelectorAll("[data-fr]").forEach(el=>{
+    el.textContent=el.dataset[lang];
+  });
+}
+function toggleLang(){
+  lang=lang==="fr"?"en":"fr";
+  loadText();
+}
+
+/* VOIX */
+let voices=[];
+const voiceSelect=document.getElementById("voiceSelect");
+speechSynthesis.onvoiceschanged=()=>{
+  voices=speechSynthesis.getVoices();
+  voiceSelect.innerHTML="";
+  voices.forEach((v,i)=>{
+    const opt=document.createElement("option");
+    opt.value=i; opt.text=v.name;
+    voiceSelect.appendChild(opt);
+  });
+};
+
+let utterances=[];
+function playAll(){
+  stopVoice();
+  utterances=[];
+  document.querySelectorAll("#privacyContent p, #privacyContent h1, #privacyContent h2")
+    .forEach(el=>{
+      const u=new SpeechSynthesisUtterance(el.textContent);
+      u.lang=lang==="fr"?"fr-FR":"en-US";
+      u.voice=voices[voiceSelect.value]||null;
+      utterances.push(u);
+    });
+  utterances.reduce((prev,cur)=>{
+    if(prev) prev.onend=()=>speechSynthesis.speak(cur);
+    return cur;
+  },null);
+  speechSynthesis.speak(utterances[0]);
+}
+function pauseVoice(){speechSynthesis.pause()}
+function resumeVoice(){speechSynthesis.resume()}
+function stopVoice(){speechSynthesis.cancel()}
+</script>
+
+</body>
+</html>

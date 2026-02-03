@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Mets Africains</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-image: url(img9.jpg);
+}
+
+/* ================= SCÈNE ================= */
+header {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    font-family: "Segoe UI", sans-serif;
+    perspective: 12000px;
+}
+
+/* ================= ÉTOILES DÉFILANTES ================= */
+.stars {
+    position: absolute;
+    inset: -200%;
+    background:
+        radial-gradient(1px 1px at 5% 20%, #fff, transparent),
+        radial-gradient(1px 1px at 12% 70%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 20% 40%, #fff, transparent),
+        radial-gradient(1px 1px at 28% 10%, #fff, transparent),
+        radial-gradient(2px 2px at 35% 85%, #fff, transparent),
+        radial-gradient(1px 1px at 42% 55%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 50% 25%, #fff, transparent),
+        radial-gradient(1px 1px at 60% 75%, #fff, transparent),
+        radial-gradient(2px 2px at 70% 45%, #fff, transparent),
+        radial-gradient(1px 1px at 80% 15%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 88% 65%, #fff, transparent),
+        radial-gradient(1px 1px at 95% 35%, #fff, transparent);
+    animation:
+        starsScroll 60s linear infinite,
+        starsTwinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes starsScroll {
+    from { transform: translateY(0); }
+    to   { transform: translateY(50%); }
+}
+
+@keyframes starsTwinkle {
+    0%   { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+/* ================= ÉTOILES FILANTES ================= */
+.shooting-star {
+    position: absolute;
+    width: 150px;
+    height: 4px;
+    background: linear-gradient(90deg, rgba(255,255,255,.9), transparent);
+    opacity: 0;
+    animation: shoot 4s infinite;
+}
+
+.shooting-star:nth-child(1) { top: 20%; left: 80%; animation-delay: 1s; }
+.shooting-star:nth-child(2) { top: 40%; left: 90%; animation-delay: 3s; }
+.shooting-star:nth-child(3) { top: 60%; left: 85%; animation-delay: 2s; }
+
+@keyframes shoot {
+    0%   { transform: translateX(0) translateY(0); opacity: 0; }
+    10%  { opacity: 1; }
+    100% { transform: translateX(-600px) translateY(300px); opacity: 0; }
+}
+
+/* ================= NAV 3D FLUIDE ================= */
+nav {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: flex-end;
+    padding: 35px 70px;
+    perspective: 1000px;
+}
+
+nav a {
+    margin-left: 45px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    letter-spacing: 1px;
+    transform-style: preserve-3d;
+    transition:
+        transform 0.6s cubic-bezier(.2,.8,.2,1),
+        text-shadow 0.6s ease;
+}
+
+nav a:hover {
+    transform: translateZ(25px) rotateX(10deg) rotateY(-10deg) scale(1.08);
+    text-shadow:
+        0 10px 25px rgba(253, 253, 253, 0.8),
+        0 0 15px rgba(212, 212, 212, 0.6);
+}
+
+/* ================= LUNE + LOGO ================= */
+.moon-zone {
+    position: absolute;
+    left: 8%;
+    top: 35%;
+    transform-style: preserve-3d;
+    animation: zoneFloat 12s ease-in-out infinite;
+}
+
+@keyframes zoneFloat {
+    0%,100% { transform: translateY(0) rotateY(0deg); }
+    50%     { transform: translateY(-30px) rotateY(8deg); }
+}
+
+.moon {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 30% 30%, #DB0000, #BB6C0A 45%, #B58612 75%);
+    box-shadow:
+        0 0 120px rgba(187, 78, 24, 1),
+        inset -35px -35px 60px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.moon span {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.25);
+    box-shadow: inset 3px 3px 6px rgba(0,0,0,0.5);
+}
+.moon span:nth-child(1){width:28px;height:28px;top:60px;left:50px;}
+.moon span:nth-child(2){width:20px;height:20px;top:130px;left:120px;}
+.moon span:nth-child(3){width:24px;height:24px;top:90px;left:160px;}
+
+.shadow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 60% 50%, transparent 40%, #050812 70%);
+}
+
+.logo {
+    margin-top: 18px;
+    color: #fff;
+    font-size: 26px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px rgba(255,255,255,0.6);
+}
+</style>
+</head>
+
+<body>
+
+<header id="scene">
+    <div class="stars"></div>
+
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+
+    <nav>
+        <a href="mets_afrique.html">Accueil</a>
+        <a href="miracle.html">Visite</a>
+        <a href="carte.mp4">Nos offres</a>
+    </nav>
+
+    <div class="moon-zone">
+        <div class="moon">
+            <span></span><span></span><span></span>
+            <div class="shadow"></div>
+        </div>
+        <div class="logo">Mets Africains</div>
+    </div>
+</header>
+
+<!-- 🔊 SON D’AMBIANCE -->
+<audio id="ambiance" loop>
+    <!-- tu peux remplacer par ton propre son africain -->
+    <source src="xx.mpeg" type="audio/mpeg">
+</audio>
+</div>
+<script>
+/* ================= LECTURE SON APRÈS INTERACTION ================= */
+const audio = document.getElementById("ambiance");
+let started = false;
+
+document.addEventListener("click", () => {
+    if (!started) {
+        audio.volume = 0.25;
+        audio.play();
+        started = true;
+    }
+});
+</script>
+
+</body>
+</html>

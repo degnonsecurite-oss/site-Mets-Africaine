@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>FOODS💖AFRICA </title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:'Poppins',sans-serif;
+ height:100vh;
+ overflow:hidden;
+ color:white;
+ background:black;
+}
+
+/* INTRO */
+#intro{
+ position:fixed;
+ inset:0;
+ background:radial-gradient(circle,#DC0101FC,#000);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ z-index:999;
+ animation:introFade 3s forwards;
+}
+#intro h1{
+ font-size:clamp(2.5rem,6vw,4rem);
+ animation:zoom 9s forwards;
+}
+
+@keyframes introFade{
+ 0%{opacity:1}
+ 80%{opacity:1}
+ 100%{opacity:0;pointer-events:none}
+}
+@keyframes zoom{
+ from{transform:scale(.8)}
+ to{transform:scale(1.1)}
+}
+
+/* VIDEO */
+video{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ z-index:-3;
+}
+
+/* OVERLAY */
+.overlay{
+ position:fixed;
+ inset:0;
+ background:linear-gradient(to bottom,rgba(0,0,0,.4),rgba(255, 0, 0, 1));
+ z-index:-2;
+}
+
+/* LUMIERE */
+.light{
+ position:fixed;
+ inset:-50%;
+ background:radial-gradient(circle at center,rgba(133, 92, 106, 1),transparent 60%);
+ animation:light 6s infinite alternate;
+ z-index:-1;
+}
+@keyframes light{
+ from{transform:scale(1)}
+ to{transform:scale(1.2)}
+}
+
+/* CONTENU */
+.content{
+ height:100%;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:20px;
+ font-size: 15px;
+}
+
+/* TITRE */
+.title{
+ font-size:clamp(2,9rem,8rem,5rem);
+ margin-bottom:100px;
+ filter:drop-shadow(0 0 1px #000000);
+}
+.title span{
+ background:linear-gradient(450deg,#A4909C,#EE0000);
+ background-clip:text;
+ -webkit-text-fill-color:transparent;
+}
+
+/* LETTRES */
+.letters span{ 
+ font-size: 2,8rem;
+ opacity:0;
+ display:inline-block;
+ animation:letter .6s forwards;
+}
+@keyframes letter{
+ to{opacity:1}
+}
+
+/* TEXTE */
+.subtitle{
+ opacity:0;
+ animation:fade 2s forwards 2s;
+}
+
+/* POEME */
+.poem{ 
+ font-size: 20px;
+ margin-top:25px;
+ max-width:750px;
+}
+.poem p{
+ opacity:0;
+ animation:line 1.5s forwards;
+}
+.poem p:nth-child(1){animation-delay:.5s}
+.poem p:nth-child(2){animation-delay:1.4s}
+.poem p:nth-child(3){animation-delay:2.3s}
+.poem p:nth-child(4){animation-delay:3.2s}
+
+@keyframes fade{to{opacity:1}}
+@keyframes line{
+ from{transform:translateY(25px);opacity:0}
+ to{transform:translateY(0);opacity:1}
+}
+
+/* MESSAGE SECRET */
+#secret{
+ margin-top:35px;
+ font-size:1.4rem;
+ opacity:0;
+ transition:.6s;
+}
+
+/* COEURS */
+.hearts span{
+ position:absolute;
+ bottom:-5%;
+ width:18px;
+ height:18px;
+ background: #000000;
+ transform:rotate(45deg);
+ animation:float linear infinite;
+}
+.hearts span::before,
+.hearts span::after{
+ content:'';
+ position:absolute;
+ width:18px;
+ height:18px;
+ background:#000000;
+ border-radius:50%;
+}
+.hearts span::before{top:-9px}
+.hearts span::after{left:-9px}
+@keyframes float{
+ from{transform:translateY(0) scale(.6) rotate(45deg);opacity:0}
+ 20%{opacity:1}
+ to{transform:translateY(-120vh) scale(1.2) rotate(45deg);opacity:0}
+}
+
+/* BOUTON */
+button{
+ position:fixed;
+ bottom:20px;
+ right:20px;
+ padding:12px 22px;
+ border-radius:30px;
+ border:none;
+ cursor:pointer;
+ background:linear-gradient(45deg,#AA3A38,#8DC02F);
+ color:white;
+ font-size:1rem;
+ box-shadow:0 0 15px rgba(49, 9, 119, 1);
+}
+.ii{
+ justify-content: right;
+ position: relative;
+}
+
+/* FOOTER */
+footer{
+ position:fixed;
+ bottom:12px;
+ width:100%;
+ text-align:center;
+ opacity:.7;
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro"><h1>✨ Saveurs Africaine ✨</h1></div>
+
+<video autoplay muted loop>
+ <source src="video.mp4" type="video/mp4">
+</video>
+<div class="light"></div>
+
+<button id="sound">🔊 Activer le son</button>
+
+<div class="hearts">
+ <span style="left:10%;animation-duration:12s"></span>
+ <span style="left:30%;animation-duration:16s"></span>
+ <span style="left:50%;animation-duration:14s"></span>
+ <span style="left:70%;animation-duration:18s"></span>
+ <span style="left:90%;animation-duration:15s"></span>
+</div>
+
+<div class="content">
+ <h1 class="title letters" id="title"></h1>
+ <p class="subtitle"></p>
+  <div class="ii">
+  <button class="uu">
+   <a href="mets_afrique.html"> Miracle</a>
+  </button>
+ </div>
+
+ <div class="poem">
+  <p>L'afrique en actualiter</p>
+  <p>Expérience des plats et mets Africains/p>
+  <p>Profiter des offres au maxie/p>
+ </div>
+
+ <div id="secret">💖 Pourquoi notre site 💖</div>
+</div>
+ <div class="oi">
+  <button id="ii">
+   <a href="mets_afrique.html"> Allons y </a>
+  </button>
+ </div>
+<footer>✨Profiter de notre site pour plus d'expérience.✨</footer>
+
+<script>
+/* TITRE */
+const text="FOODS💖AFRICA ";
+const title=document.getElementById("title");
+[...text].forEach((l,i)=>{
+ let s=document.createElement("span");
+ s.textContent=l;
+ s.style.animationDelay=`${l*0.1}s`;
+ title.appendChild(s);
+});
+
+/* SON */
+const btn=document.getElementById("sound");
+const video=document.querySelector("video");
+btn.onclick=()=>{
+ video.muted=false;
+ video.volume=.9;
+ btn.style.display="none";
+};
+
+/* MESSAGE SECRET */
+document.body.addEventListener("click",()=>{
+ document.getElementById("secret").style.opacity=1;
+});
+</script>
+
+</body>
+</html>
